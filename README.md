@@ -199,7 +199,3 @@ pytest -v
 - Predictive churn modeling restricts training features strictly to the first 30 days after paid conversion to prevent future-data leakage, yielding a realistic early-signal `0.700` ROC-AUC rather than inflated scores.
 
 ---
-
-## License & Credits
-
-ProductTrack includes substantial modifications and extensions to an MIT-licensed reference project (`saas-growth-analytics`, Copyright (c) 2026 Supreetha Gurrala). Original copyright and MIT license notices are preserved in the [LICENSE](LICENSE) file.
