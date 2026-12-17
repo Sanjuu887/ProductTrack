@@ -1,0 +1,12 @@
+CREATE OR REPLACE VIEW stg_users AS
+SELECT
+    user_id,
+    CAST(signup_date AS DATE)        AS signup_date,
+    LOWER(TRIM(company_size))        AS company_size,
+    TRIM(industry)                   AS industry,
+    LOWER(TRIM(acquisition_channel)) AS acquisition_channel,
+    LOWER(TRIM(signup_plan))         AS signup_plan,
+    UPPER(TRIM(country))             AS country
+FROM raw_dim_users
+WHERE user_id IS NOT NULL
+  AND signup_date IS NOT NULL;
