@@ -1,0 +1,201 @@
+user_id,signup_date,company_size,industry,acquisition_channel,signup_plan,country
+u_000000,2025-03-20,enterprise,Media,organic,trial,FR
+u_000001,2024-10-01,enterprise,Education,partner,trial,US
+u_000002,2025-04-28,smb,Professional Services,referral,free,US
+u_000003,2025-02-11,startup,Education,referral,trial,UK
+u_000004,2024-03-07,mid-market,Education,paid_search,trial,Other
+u_000005,2025-06-20,smb,Media,partner,trial,UK
+u_000006,2025-03-14,enterprise,Retail,referral,trial,UK
+u_000007,2025-03-25,mid-market,Retail,organic,trial,US
+u_000008,2024-03-29,startup,Professional Services,organic,trial,US
+u_000009,2024-10-07,smb,Media,organic,free,DE
+u_000010,2024-08-24,smb,Technology,partner,free,US
+u_000011,2025-05-29,enterprise,Education,organic,trial,UK
+u_000012,2025-01-16,smb,Media,organic,free,US
+u_000013,2025-04-12,startup,Finance,organic,trial,US
+u_000014,2024-10-03,smb,Retail,partner,trial,US
+u_000015,2024-05-31,startup,Manufacturing,referral,trial,US
+u_000016,2024-12-01,startup,Education,referral,trial,US
+u_000017,2024-02-15,enterprise,Education,organic,trial,US
+u_000018,2025-04-14,mid-market,Technology,organic,trial,US
+u_000019,2025-01-10,startup,Manufacturing,paid_search,free,DE
+u_000020,2025-03-12,smb,Education,organic,free,Other
+u_000021,2024-08-15,startup,Manufacturing,partner,trial,UK
+u_000022,2025-06-18,mid-market,Manufacturing,organic,trial,US
+u_000023,2025-05-14,mid-market,Technology,organic,trial,AU
+u_000024,2025-03-22,startup,Retail,organic,free,UK
+u_000025,2024-05-11,startup,Retail,partner,free,US
+u_000026,2024-10-16,mid-market,Manufacturing,referral,trial,IN
+u_000027,2024-02-01,enterprise,Media,referral,trial,US
+u_000028,2024-04-15,enterprise,Retail,organic,trial,US
+u_000029,2025-02-04,startup,Retail,partner,trial,US
+u_000030,2025-03-06,smb,Retail,organic,trial,IN
+u_000031,2025-06-16,startup,Education,organic,trial,IN
+u_000032,2024-07-29,enterprise,Education,referral,trial,US
+u_000033,2024-08-24,smb,Media,referral,trial,US
+u_000034,2024-10-17,enterprise,Retail,partner,trial,IN
+u_000035,2024-05-08,smb,Retail,organic,trial,CA
+u_000036,2024-03-30,startup,Education,paid_search,free,DE
+u_000037,2024-10-21,startup,Finance,partner,free,AU
+u_000038,2024-05-31,enterprise,Media,organic,trial,Other
+u_000039,2025-01-28,enterprise,Healthcare,organic,trial,US
+u_000040,2024-09-30,smb,Retail,organic,free,US
+u_000041,2025-04-16,startup,Finance,partner,free,FR
+u_000042,2025-02-12,startup,Manufacturing,paid_search,trial,DE
+u_000043,2024-07-21,startup,Finance,paid_search,trial,DE
+u_000044,2025-04-16,startup,Education,partner,free,US
+u_000045,2025-04-03,smb,Education,paid_search,free,IN
+u_000046,2024-09-02,mid-market,Professional Services,partner,free,FR
+u_000047,2024-07-07,startup,Finance,paid_search,free,US
+u_000048,2025-02-04,enterprise,Media,organic,free,FR
+u_000049,2024-04-06,smb,Manufacturing,organic,free,UK
+u_000050,2024-05-14,smb,Professional Services,organic,trial,IN
+u_000051,2024-01-06,smb,Healthcare,referral,trial,IN
+u_000052,2025-03-26,mid-market,Technology,paid_search,trial,US
+u_000053,2025-01-26,enterprise,Manufacturing,paid_search,trial,AU
+u_000054,2025-02-15,mid-market,Manufacturing,paid_search,free,IN
+u_000055,2025-03-23,smb,Healthcare,organic,trial,UK
+u_000056,2024-10-12,enterprise,Media,referral,trial,US
+u_000057,2024-12-09,smb,Professional Services,referral,trial,US
+u_000058,2024-04-06,startup,Technology,organic,trial,UK
+u_000059,2024-03-20,startup,Retail,organic,free,US
+u_000060,2025-01-28,enterprise,Manufacturing,organic,trial,US
+u_000061,2024-10-18,enterprise,Education,organic,trial,CA
+u_000062,2024-12-07,enterprise,Technology,partner,free,US
+u_000063,2025-03-16,mid-market,Education,referral,free,IN
+u_000064,2025-01-11,mid-market,Professional Services,partner,trial,DE
+u_000065,2024-12-01,mid-market,Retail,organic,trial,CA
+u_000066,2024-12-04,smb,Education,paid_search,trial,US
+u_000067,2024-07-16,smb,Manufacturing,paid_search,free,US
+u_000068,2024-01-23,enterprise,Technology,referral,free,US
+u_000069,2024-09-30,startup,Finance,organic,trial,Other
+u_000070,2024-05-23,smb,Professional Services,partner,trial,US
+u_000071,2024-09-14,smb,Manufacturing,paid_search,free,CA
+u_000072,2025-04-26,smb,Manufacturing,organic,trial,US
+u_000073,2024-06-04,enterprise,Finance,referral,trial,US
+u_000074,2024-02-11,mid-market,Retail,organic,free,US
+u_000075,2024-07-03,smb,Manufacturing,paid_search,free,Other
+u_000076,2024-07-10,mid-market,Technology,organic,free,IN
+u_000077,2025-01-25,smb,Technology,organic,free,UK
+u_000078,2024-12-03,startup,Finance,organic,free,DE
+u_000079,2025-03-24,smb,Education,organic,trial,AU
+u_000080,2025-01-26,startup,Professional Services,organic,trial,US
+u_000081,2024-09-13,smb,Healthcare,paid_search,free,DE
+u_000082,2025-04-08,smb,Retail,paid_search,free,DE
+u_000083,2024-04-23,mid-market,Media,referral,trial,US
+u_000084,2024-01-17,startup,Media,paid_search,free,Other
+u_000085,2024-03-04,smb,Technology,referral,free,CA
+u_000086,2025-02-23,smb,Healthcare,partner,free,UK
+u_000087,2024-10-13,startup,Education,organic,trial,US
+u_000088,2024-04-20,mid-market,Manufacturing,referral,trial,US
+u_000089,2024-11-03,smb,Professional Services,paid_search,trial,FR
+u_000090,2024-04-14,smb,Technology,organic,free,UK
+u_000091,2025-02-10,startup,Retail,organic,trial,US
+u_000092,2024-10-05,mid-market,Professional Services,referral,trial,US
+u_000093,2024-08-30,mid-market,Finance,organic,free,US
+u_000094,2024-07-15,smb,Finance,paid_search,trial,UK
+u_000095,2025-01-09,enterprise,Media,organic,trial,UK
+u_000096,2024-08-19,mid-market,Retail,organic,trial,AU
+u_000097,2024-03-02,enterprise,Manufacturing,organic,trial,DE
+u_000098,2024-03-23,mid-market,Professional Services,partner,free,FR
+u_000099,2025-06-14,mid-market,Technology,paid_search,free,DE
+u_000100,2025-05-21,mid-market,Retail,paid_search,trial,UK
+u_000101,2025-02-12,enterprise,Technology,organic,trial,DE
+u_000102,2024-06-24,smb,Manufacturing,paid_search,free,UK
+u_000103,2025-06-17,smb,Healthcare,organic,trial,FR
+u_000104,2025-03-22,enterprise,Media,referral,free,CA
+u_000105,2025-02-20,enterprise,Finance,partner,free,Other
+u_000106,2024-10-07,enterprise,Finance,referral,trial,US
+u_000107,2024-06-28,smb,Finance,partner,trial,US
+u_000108,2024-03-08,smb,Retail,organic,trial,AU
+u_000109,2025-05-18,smb,Technology,paid_search,free,UK
+u_000110,2024-10-10,startup,Retail,organic,free,US
+u_000111,2024-05-16,startup,Education,organic,free,CA
+u_000112,2024-07-18,startup,Retail,partner,free,CA
+u_000113,2024-12-14,startup,Technology,partner,trial,US
+u_000114,2024-04-30,smb,Manufacturing,referral,free,US
+u_000115,2025-04-27,enterprise,Manufacturing,paid_search,trial,AU
+u_000116,2025-03-12,smb,Media,paid_search,trial,CA
+u_000117,2025-02-22,smb,Retail,referral,trial,US
+u_000118,2024-09-27,smb,Manufacturing,referral,free,CA
+u_000119,2025-01-07,startup,Education,referral,trial,IN
+u_000120,2024-12-17,smb,Retail,organic,free,US
+u_000121,2025-01-19,smb,Finance,organic,trial,US
+u_000122,2024-02-29,startup,Technology,referral,trial,CA
+u_000123,2024-09-18,startup,Finance,paid_search,free,UK
+u_000124,2024-01-30,startup,Media,organic,free,Other
+u_000125,2024-10-31,smb,Technology,paid_search,trial,US
+u_000126,2024-08-01,mid-market,Manufacturing,referral,trial,IN
+u_000127,2024-04-09,mid-market,Finance,paid_search,trial,CA
+u_000128,2024-03-13,startup,Retail,organic,trial,UK
+u_000129,2024-12-18,startup,Technology,paid_search,trial,DE
+u_000130,2024-04-26,startup,Professional Services,organic,free,US
+u_000131,2025-05-28,startup,Education,referral,free,US
+u_000132,2024-12-15,smb,Finance,organic,free,IN
+u_000133,2024-08-10,startup,Professional Services,organic,trial,CA
+u_000134,2024-12-20,smb,Education,paid_search,free,US
+u_000135,2024-01-17,smb,Media,paid_search,trial,DE
+u_000136,2025-06-12,mid-market,Technology,organic,trial,US
+u_000137,2024-10-24,enterprise,Professional Services,organic,free,US
+u_000138,2025-03-24,mid-market,Media,organic,trial,AU
+u_000139,2024-02-28,smb,Finance,paid_search,free,UK
+u_000140,2024-10-27,mid-market,Technology,paid_search,trial,US
+u_000141,2024-10-29,startup,Education,paid_search,trial,US
+u_000142,2025-06-03,mid-market,Media,organic,free,IN
+u_000143,2024-12-10,startup,Manufacturing,partner,free,CA
+u_000144,2024-10-20,smb,Technology,referral,free,US
+u_000145,2024-06-24,smb,Finance,paid_search,free,UK
+u_000146,2024-08-01,mid-market,Media,referral,trial,CA
+u_000147,2024-11-14,enterprise,Healthcare,organic,trial,UK
+u_000148,2024-10-01,enterprise,Media,organic,free,US
+u_000149,2024-01-16,mid-market,Retail,paid_search,trial,UK
+u_000150,2025-04-13,startup,Media,referral,free,UK
+u_000151,2025-05-15,mid-market,Professional Services,referral,trial,Other
+u_000152,2024-04-06,smb,Media,organic,trial,US
+u_000153,2024-12-01,smb,Media,organic,free,DE
+u_000154,2024-03-16,startup,Manufacturing,paid_search,trial,US
+u_000155,2025-01-30,mid-market,Finance,partner,trial,CA
+u_000156,2024-07-03,smb,Technology,referral,free,UK
+u_000157,2025-01-23,mid-market,Finance,paid_search,free,US
+u_000158,2025-02-25,enterprise,Healthcare,organic,trial,US
+u_000159,2025-03-17,enterprise,Technology,paid_search,trial,DE
+u_000160,2024-03-16,smb,Retail,organic,trial,DE
+u_000161,2025-05-24,enterprise,Manufacturing,organic,free,US
+u_000162,2024-06-02,smb,Education,organic,free,US
+u_000163,2024-01-27,startup,Technology,referral,free,Other
+u_000164,2024-12-01,startup,Media,partner,trial,US
+u_000165,2024-08-24,startup,Education,organic,trial,AU
+u_000166,2025-04-15,startup,Technology,paid_search,trial,US
+u_000167,2025-04-05,mid-market,Media,paid_search,free,US
+u_000168,2024-07-24,startup,Education,paid_search,free,CA
+u_000169,2025-06-10,enterprise,Retail,partner,trial,US
+u_000170,2024-07-09,startup,Manufacturing,paid_search,trial,US
+u_000171,2024-11-11,enterprise,Retail,referral,trial,Other
+u_000172,2024-06-18,smb,Education,partner,free,Other
+u_000173,2025-06-02,startup,Healthcare,organic,trial,US
+u_000174,2024-04-22,startup,Professional Services,organic,free,US
+u_000175,2024-02-02,startup,Technology,organic,trial,AU
+u_000176,2024-09-29,startup,Healthcare,organic,trial,UK
+u_000177,2025-06-27,mid-market,Retail,paid_search,free,Other
+u_000178,2025-05-13,startup,Professional Services,paid_search,free,DE
+u_000179,2025-03-08,smb,Professional Services,referral,free,UK
+u_000180,2025-05-13,mid-market,Education,partner,trial,US
+u_000181,2025-05-14,smb,Finance,referral,trial,US
+u_000182,2024-11-13,mid-market,Technology,referral,free,CA
+u_000183,2024-07-23,startup,Education,paid_search,trial,DE
+u_000184,2025-03-19,mid-market,Retail,referral,trial,AU
+u_000185,2025-01-24,smb,Finance,referral,trial,CA
+u_000186,2024-08-26,startup,Professional Services,organic,trial,US
+u_000187,2024-03-07,mid-market,Finance,partner,trial,US
+u_000188,2025-03-07,smb,Manufacturing,paid_search,free,IN
+u_000189,2024-06-22,startup,Healthcare,paid_search,free,AU
+u_000190,2025-06-03,mid-market,Technology,organic,free,US
+u_000191,2024-06-09,enterprise,Retail,partner,trial,US
+u_000192,2024-03-26,smb,Education,organic,trial,IN
+u_000193,2025-04-16,mid-market,Technology,referral,trial,US
+u_000194,2024-04-15,mid-market,Manufacturing,paid_search,trial,IN
+u_000195,2024-05-01,enterprise,Education,referral,free,DE
+u_000196,2024-12-24,startup,Education,paid_search,trial,US
+u_000197,2025-05-05,smb,Finance,organic,free,US
+u_000198,2024-05-12,smb,Education,partner,free,CA
+u_000199,2024-07-20,mid-market,Healthcare,organic,free,US

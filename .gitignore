@@ -1,0 +1,31 @@
+# Python & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.Python
+*.egg-info/
+dist/
+build/
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Secrets & local Streamlit overrides
+.env
+.streamlit/secrets.toml
+
+# Large generated datasets (regenerable via `python -m src.run_pipeline`)
+data/raw/*.parquet
+data/processed/*.parquet
