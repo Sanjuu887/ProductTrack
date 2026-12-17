@@ -20,7 +20,7 @@ st.set_page_config(
 pages = [
     st.Page("app/Home.py", title="Home", icon="🏠", default=True),
     st.Page("app/pages/01_Executive_Overview.py", title="Executive Overview", icon="📈"),
-    st.Page("app/pages/02_Activation_Analysis.py", title="Activation Funnel", icon="🚀"),
+    st.Page("app/pages/02_Activation_Analysis.py", title="Activation & Onboarding", icon="🚀"),
     st.Page("app/pages/03_Engagement_Analytics.py", title="Engagement Analytics", icon="⚡"),
     st.Page("app/pages/04_Retention_Analysis.py", title="Retention Analytics", icon="🔁"),
     st.Page("app/pages/05_Subscription_Analytics.py", title="Subscription & Revenue", icon="💳"),

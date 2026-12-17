@@ -1,4 +1,4 @@
-"""Page 02: Activation & Onboarding Funnel Analysis."""
+"""Page 02: Activation & Onboarding Funnel."""
 
 from __future__ import annotations
 
@@ -13,14 +13,22 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.components.ui import PALETTE, init_page, render_page_header, style_plotly
+from app.components.ui import (
+    METRIC_GLOSSARY,
+    PALETTE,
+    humanize_segment,
+    init_page,
+    render_page_guide,
+    render_page_header,
+    style_plotly,
+)
 from app.utils.data_loader import load_all_dashboard_data
 from src.analysis.funnel import analyze_funnel, get_funnel_segment_comparison
 
-init_page("Activation Funnel – ProductTrack")
+init_page("Activation & Onboarding – ProductTrack")
 render_page_header(
     "Activation & Onboarding Funnel",
-    "Strict sequential 7-stage onboarding + paid conversion analysis (timestamps must progress monotonically stage-by-stage).",
+    "Tracks how new signups progress step-by-step from registration to workspace activation and paid conversion.",
 )
 
 data = load_all_dashboard_data()
@@ -28,48 +36,66 @@ funnel_raw = data["mart_funnel"]
 daily = data["mart_product_growth_daily"].sort_values("metric_date")
 
 with st.sidebar:
-    st.subheader("Segment Filter")
+    st.subheader("Filter Funnel")
     seg_type_labels = {
-        "Overall": "overall",
+        "All Users (Overall)": "overall",
         "Acquisition Channel": "acquisition_channel",
         "Company Size": "company_size",
-        "Signup Plan": "signup_plan",
+        "Subscription Plan": "signup_plan",
     }
-    selected_dim_label = st.selectbox("Segment Dimension", list(seg_type_labels.keys()))
+    selected_dim_label = st.selectbox(
+        "Group By",
+        list(seg_type_labels.keys()),
+        help="Choose a user attribute to filter the onboarding funnel.",
+    )
     seg_type = seg_type_labels[selected_dim_label]
 
-    available_vals = sorted(
-        funnel_raw[funnel_raw["segment_type"] == seg_type]["segment_value"].unique().tolist()
+    raw_vals = sorted(funnel_raw[funnel_raw["segment_type"] == seg_type]["segment_value"].unique().tolist())
+    val_map = {humanize_segment(v, kind=seg_type): v for v in raw_vals}
+    selected_val_label = st.selectbox(
+        "Segment Selection",
+        list(val_map.keys()),
+        help="Updates the funnel chart, KPI cards, and step table for the chosen group.",
     )
-    selected_val = st.selectbox("Segment Value", available_vals)
+    selected_val = val_map[selected_val_label]
 
 funnel = analyze_funnel(funnel_raw, segment_type=seg_type, segment_value=selected_val)
 slice_meta = funnel_raw[
     (funnel_raw["segment_type"] == seg_type) & (funnel_raw["segment_value"] == selected_val)
 ].iloc[0]
 
-# Top KPIs
 worst_drop = funnel[funnel["step_order"].between(2, 7)].sort_values("drop_off_rate", ascending=False).iloc[0]
+
+render_page_guide(
+    measuring="Strict step-by-step progression from Signup through Workspace Creation, Team Invite, First Project, Core Feature, and Paid Conversion.",
+    why_it_matters="Fixing the largest onboarding drop-off increases the pool of active users without spending extra on marketing.",
+    takeaway=f"The biggest onboarding drop-off in {selected_val_label} is at {worst_drop['step_label']} ({worst_drop['drop_off_rate']:.1%} of users leave).",
+)
+
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Cohort Signups", f"{int(slice_meta['total_users']):,}")
-c2.metric("Activation Rate (Workspace)", f"{slice_meta['signup_to_workspace_rate']:.1%}")
-c3.metric("Paid Conversion Rate", f"{slice_meta['overall_paid_conversion_rate']:.1%}")
+c1.metric("Users in Segment", f"{int(slice_meta['total_users']):,}", help="Total registered users matching the selected filter.")
+c2.metric("Workspace Activation Rate", f"{slice_meta['signup_to_workspace_rate']:.1%}", help=METRIC_GLOSSARY["activation_rate"])
+c3.metric(
+    "Strict Funnel Paid Rate",
+    f"{slice_meta['overall_paid_conversion_rate']:.1%}",
+    help="Users who completed every prior onboarding step and upgraded to a paid plan.",
+)
 c4.metric(
     "Median Time to Activate",
     f"{slice_meta['median_hours_to_activate']:.1f} hrs",
-    f"Biggest drop: {worst_drop['step_label']} ({worst_drop['drop_off_rate']:.1%})",
+    delta=f"Top drop: {worst_drop['step_label']}",
+    delta_color="off",
+    help="Typical hours between user signup and workspace creation.",
 )
 
-# Funnel visualization + Step Table
-col_left, col_right = st.columns([1.2, 1.0])
+col_left, col_right = st.columns([0.95, 1.25])
 
 with col_left:
-    st.subheader(f"Conversion Funnel ({selected_dim_label}: {selected_val})")
     fig = go.Figure(
         go.Funnel(
             y=funnel["step_label"],
             x=funnel["users"],
-            textinfo="value+percent initial+percent previous",
+            textinfo="value+percent initial",
             marker=dict(
                 color=[
                     "#1D4ED8", "#2563EB", "#3B82F6", "#0EA5E9",
@@ -78,69 +104,95 @@ with col_left:
             ),
         )
     )
-    st.plotly_chart(style_plotly(fig, height=430), width='stretch')
+    st.plotly_chart(
+        style_plotly(fig, title=f"Onboarding Funnel — {selected_val_label}", height=430),
+        width="stretch",
+    )
 
 with col_right:
-    st.subheader("Stage Conversion & Drop-Off Breakdown")
+    st.subheader("Stage-by-Stage Conversion Table")
     display_tbl = funnel[
         ["step_label", "users", "overall_conversion_rate", "step_conversion_rate", "drop_off_rate", "dropped_users"]
     ].copy()
-    display_tbl.columns = ["Stage", "Users", "Cumulative %", "Step %", "Drop-off %", "Dropped"]
+    display_tbl.columns = [
+        "Onboarding Stage",
+        "Users Reached",
+        "Share of Signups",
+        "Step Conversion",
+        "Step Drop-Off",
+        "Users Lost",
+    ]
     st.dataframe(
         display_tbl.style.format(
             {
-                "Users": "{:,}",
-                "Cumulative %": "{:.1%}",
-                "Step %": "{:.1%}",
-                "Drop-off %": "{:.1%}",
-                "Dropped": "{:,}",
+                "Users Reached": "{:,}",
+                "Share of Signups": "{:.1%}",
+                "Step Conversion": "{:.1%}",
+                "Step Drop-Off": "{:.1%}",
+                "Users Lost": "{:,}",
             }
         ),
         hide_index=True,
-        width='stretch',
+        width="stretch",
     )
 
 st.divider()
 
-# Segment comparison & Time-to-Activation
 comp_dim = seg_type if seg_type != "overall" else "acquisition_channel"
-comp_df = get_funnel_segment_comparison(funnel_raw, comp_dim)
+comp_dim_title = humanize_segment(comp_dim)
+comp_df = get_funnel_segment_comparison(funnel_raw, comp_dim).copy()
+comp_df["Segment"] = comp_df["segment_value"].map(lambda v: humanize_segment(v, kind=comp_dim))
 
 c_seg1, c_seg2 = st.columns(2)
 with c_seg1:
-    st.subheader(f"Activation vs Paid Conversion by {comp_dim.replace('_', ' ').title()}")
+    seg_plot = comp_df.rename(
+        columns={
+            "signup_to_workspace_rate": "Workspace Activation",
+            "signup_to_core_rate": "Core Feature Adoption",
+            "overall_paid_conversion_rate": "Paid Conversion",
+        }
+    )
     fig_seg = px.bar(
-        comp_df,
-        x="segment_value",
-        y=["signup_to_workspace_rate", "signup_to_core_rate", "overall_paid_conversion_rate"],
+        seg_plot,
+        x="Segment",
+        y=["Workspace Activation", "Core Feature Adoption", "Paid Conversion"],
         barmode="group",
         color_discrete_map={
-            "signup_to_workspace_rate": PALETTE["primary"],
-            "signup_to_core_rate": PALETTE["secondary"],
-            "overall_paid_conversion_rate": PALETTE["success"],
+            "Workspace Activation": PALETTE["primary"],
+            "Core Feature Adoption": PALETTE["secondary"],
+            "Paid Conversion": PALETTE["success"],
         },
-        labels={"segment_value": "Segment", "value": "Rate", "variable": "Milestone"},
+        labels={"Segment": comp_dim_title, "value": "Conversion Rate", "variable": "Milestone"},
     )
     fig_seg.update_yaxes(tickformat=".0%")
-    st.plotly_chart(style_plotly(fig_seg, height=360), width='stretch')
+    st.plotly_chart(
+        style_plotly(fig_seg, title=f"Activation & Paid Conversion by {comp_dim_title}", height=360),
+        width="stretch",
+    )
 
 with c_seg2:
-    st.subheader(f"Time to Activation (Hours) by {comp_dim.replace('_', ' ').title()}")
+    tta_plot = comp_df.rename(
+        columns={
+            "median_hours_to_activate": "Median Hours",
+            "avg_hours_to_activate": "Average Hours",
+        }
+    )
     fig_tta = px.bar(
-        comp_df,
-        x="segment_value",
-        y=["median_hours_to_activate", "avg_hours_to_activate"],
+        tta_plot,
+        x="Segment",
+        y=["Median Hours", "Average Hours"],
         barmode="group",
         color_discrete_map={
-            "median_hours_to_activate": PALETTE["purple"],
-            "avg_hours_to_activate": PALETTE["slate"],
+            "Median Hours": PALETTE["purple"],
+            "Average Hours": PALETTE["slate"],
         },
-        labels={"segment_value": "Segment", "value": "Hours from Signup", "variable": "Statistic"},
+        labels={"Segment": comp_dim_title, "value": "Hours from Signup", "variable": "Statistic"},
     )
-    st.plotly_chart(style_plotly(fig_tta, height=360), width='stretch')
+    st.plotly_chart(
+        style_plotly(fig_tta, title=f"Time to Workspace Activation by {comp_dim_title}", height=360),
+        width="stretch",
+    )
 
-# Activation trend over time
-st.subheader("Weekly Cohort 7-Day Activation Trend (Mature Cohorts)")
 mature_daily = daily.dropna(subset=["activation_rate"]).copy()
 weekly_act = (
     mature_daily.set_index("metric_date")
@@ -158,4 +210,7 @@ fig_trend = px.line(
     labels={"metric_date": "Signup Week", "activation_rate": "7-Day Activation Rate"},
 )
 fig_trend.update_yaxes(tickformat=".1%", rangemode="tozero")
-st.plotly_chart(style_plotly(fig_trend, height=320), width='stretch')
+st.plotly_chart(
+    style_plotly(fig_trend, title="Weekly 7-Day Activation Rate Trend (Mature Cohorts)", height=320),
+    width="stretch",
+)
