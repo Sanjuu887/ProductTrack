@@ -27,6 +27,9 @@ The dashboard opens on a welcoming **Home** overview and includes **eight intera
 
 ## Dashboard Preview
 
+### Home Landing Page
+![Home Landing Page](screenshots/00_home.png)
+
 ### Executive Overview
 ![Executive Overview](screenshots/01_executive_overview.png)
 
