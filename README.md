@@ -1,197 +1,202 @@
-# ProductTrack – SaaS Product & Growth Analytics
+# ProductTrack
+### SaaS Product & Growth Analytics
 
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![DuckDB](https://img.shields.io/badge/SQL-DuckDB-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org/)
-[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+**Understand User Behaviour. Discover Growth Opportunities. Make Better Product Decisions.**
 
-**ProductTrack** is an end-to-end B2B SaaS Product & Growth Analytics portfolio platform covering onboarding funnel conversion, DAU/WAU/MAU engagement, right-censored cohort retention, subscription MRR waterfalls, A/B experimentation, time-aware churn machine learning, RFM customer segmentation, and an interactive 8-page Streamlit executive dashboard.
-
-> **Synthetic Data Disclaimer:** All datasets in ProductTrack (`100,000` user accounts and `1,459,403` events spanning January 2024 – June 2025) are deterministically generated synthetic B2B SaaS records (`SEED = 42`). No real customer or proprietary company data is used.
+**Live Dashboard:** https://trackerrr.streamlit.app/
 
 ---
 
-## 1. Business Problem & Objectives
+## About the Project
 
-A B2B SaaS project-management platform experiences healthy top-of-funnel signups across freemium and 14-day trial entry paths, yet faces onboarding drop-offs, uneven channel economics, early-week retention decay, and subscription churn. Leadership needs reliable, decision-grade answers to:
+ProductTrack is an interactive B2B SaaS analytics platform built to show how a software product acquires users, guides them through onboarding, keeps them engaged, converts them into paying customers, and identifies accounts at risk of leaving.
 
-1. **Activation & Bottlenecks:** How many users register, activate (`workspace_created`), and where do onboarding drop-offs occur?
-2. **Product Engagement:** What are DAU, WAU, MAU, stickiness (`DAU/MAU`), session depth, and feature adoption across tiers?
-3. **Retention:** What percentage of users return on Day 1, Day 7, Day 30, and Weeks 0–12 (properly right-censored)?
-4. **Monetization & Revenue:** What are free-to-paid and trial-to-paid conversion rates, Ending MRR, ARPU, and expansion/contraction?
-5. **Experimentation:** Did the `onboarding_v2` flow deliver a statistically valid activation lift?
-6. **Churn Risk & Segmentation:** Can early 30-day behavioral signals predict 90-day cancellation without data leakage, and how do users cluster by RFM behavior?
+It was built as a complete, easy-to-explore Data Analytics portfolio project combining Python, SQL, statistical testing, machine learning, and an interactive web dashboard. Whether you are a recruiter, hiring manager, student, or product stakeholder, every page explains what is being measured and what the numbers mean in plain English.
 
 ---
 
-## 2. Dataset Description
+## Live Dashboard
 
-| Table | Rows | Description |
-|---|---:|---|
-| `dim_users` | 100,000 | User firmographics (`company_size`, `industry`, `country`, `acquisition_channel`, `signup_plan`) |
-| `fact_events` | 1,459,403 | Sessionized events across 7 strict onboarding stages + 7 core product features (`799,830` sessions) |
-| `fact_subscriptions` | 100,000 | Trial starts, paid conversions, plan upgrades/downgrades, cancellations, `plan_mrr`, `active_mrr` |
-| `fact_experiments` | 23,002 | Clean 50/50 randomized `onboarding_v2` assignments (`control=11,543`, `treatment=11,459`) |
+Explore the live interactive application here:
 
-Full schema documentation: [DATA_DICTIONARY.md](reports/DATA_DICTIONARY.md) · Automated validation: [DATA_QUALITY_REPORT.md](reports/DATA_QUALITY_REPORT.md) (`11 PASS, 0 WARN, 0 FAIL`).
+**https://trackerrr.streamlit.app/**
+
+The dashboard opens on a welcoming **Home** overview and includes **eight interactive analytical sections** covering the full SaaS customer lifecycle.
 
 ---
 
-## 3. Technology Stack
+## Dashboard Preview
 
-- **Data Engineering & Analysis:** Python 3.13, Pandas, NumPy
-- **Analytical Database & SQL:** DuckDB (staging views, analytical marts, 11 domain business queries)
-- **Statistics:** Statsmodels (`proportions_ztest`, Wilson CIs, `NormalIndPower`), SciPy (Chi-square SRM test)
-- **Machine Learning:** Scikit-learn (`DummyClassifier`, `LogisticRegression`, `RandomForestClassifier`, `KMeans`, `StandardScaler`)
-- **Visualization & App:** Streamlit (`st.navigation`, cached Parquet loaders), Plotly
-- **Quality & Testing:** Pytest (45 unit, SQL, ML, and `AppTest` UI tests), Ruff
+### Executive Overview
+![Executive Overview](screenshots/01_executive_overview.png)
+
+### Activation & Onboarding Funnel
+![Activation & Onboarding Funnel](screenshots/02_activation_funnel.png)
+
+### Engagement Analytics
+![Engagement Analytics](screenshots/03_engagement_analytics.png)
+
+### Retention Analytics
+![Retention Analytics](screenshots/04_retention_heatmap.png)
+
+### Subscription & Revenue
+![Subscription & Revenue](screenshots/05_subscription_revenue.png)
+
+### Experiment Analysis
+![Experiment Analysis](screenshots/06_experiment_analysis.png)
+
+### Churn & Customer Risk
+![Churn & Customer Risk](screenshots/07_churn_analytics.png)
+
+### Business Insights
+![Business Insights](screenshots/08_business_insights.png)
 
 ---
 
-## 4. Architecture & Workflow
+## Business Questions We Answer
+
+- How many users register and activate the product?
+- Where in the onboarding journey do new users drop off?
+- Which product features are most popular across free and paid plans?
+- How many users return after 1, 7, and 30 days—and over 12 weeks?
+- How many users become paying customers?
+- How much Monthly Recurring Revenue (MRR) does the product generate?
+- Does a redesigned onboarding experience statistically improve activation?
+- Which paying customers are inactive or at risk of cancelling?
+
+---
+
+## Dataset
+
+ProductTrack analyzes a **deterministic synthetic B2B SaaS dataset** (`SEED = 42`) covering **January 2024 – June 2025**:
+
+- **100,000** simulated user accounts (`dim_users`)
+- **1,459,403** tracked product events (`fact_events`)
+- **799,830** grouped user sessions
+- **100,000** subscription & billing records (`fact_subscriptions`)
+- **23,002** randomized A/B test assignments (`fact_experiments`)
+
+**Important Note:** All figures are generated synthetically using Python for analytics and portfolio demonstration. They do not represent real customer or company financial performance. Detailed column definitions are available in `reports/DATA_DICTIONARY.md`.
+
+---
+
+## Key Analytical Areas
+
+1. **Activation & Onboarding:** Tracks the strict step-by-step journey from signup to workspace creation, team invitations, first project, core feature usage, and paid upgrade.
+2. **Engagement & Feature Adoption:** Measures Daily, Weekly, and Monthly Active Users, Daily User Engagement (DAU / MAU), session depth, and feature usage by plan tier.
+3. **Retention & Cohorts:** Measures 1-Day, 7-Day, and 30-Day retention alongside weekly cohort heatmaps while excluding recent cohorts that have not yet finished their observation window.
+4. **Subscription & Revenue:** Tracks free-to-paid and trial-to-paid conversion, Monthly Recurring Revenue movements (new, upgrades, downgrades, cancellations), and Average Revenue Per Paying User.
+5. **A/B Experimentation:** Evaluates the `onboarding_v2` product test with randomization balance checks, two-proportion hypothesis tests, 95% confidence ranges, and statistical power.
+6. **Churn Prediction & Segmentation:** Separates cancelled accounts from quiet active accounts, trains time-aware machine learning models without future-data leakage, and clusters users by recency, frequency, and revenue.
+
+---
+
+## Technology Stack
+
+- **Programming:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Database:** DuckDB, SQL
+- **Statistics:** Statsmodels, SciPy
+- **Machine Learning:** Scikit-learn
+- **Dashboard:** Streamlit, Plotly
+
+---
+
+## Project Workflow
 
 ```mermaid
 flowchart LR
-    A[src/data/generator.py<br/>Vectorized 1.46M Events] --> B[data/raw/*.parquet]
-    B --> C[src/data/quality.py<br/>11 Automated DQ Checks]
-    C --> D[DuckDB SQL Engine<br/>sql/staging -> sql/marts]
-    D --> E[data/processed/*.parquet]
-    B --> F[src/machine_learning/<br/>Churn ML + RFM K-Means]
-    F --> E
-    E --> G[src/analysis & src/statistics<br/>Funnel, Retention, A/B, Insights]
-    E --> H[scripts/prepare_deploy_data.py<br/>data/deploy/ 297.5 KB]
-    H --> I[8-Page Streamlit App<br/>app.py & app/pages/]
+    A[Data Generation] --> B[Data Cleaning & Quality Checks]
+    B --> C[SQL Analysis in DuckDB]
+    C --> D[Statistical Analysis]
+    D --> E[Machine Learning]
+    E --> F[Interactive Dashboard]
+    F --> G[Business Recommendations]
 ```
 
 ---
 
-## 5. Folder Structure
+## Project Structure
 
 ```text
 ProductTrack/
-├── app.py                              # Root Streamlit entry point (st.navigation)
-├── app/
-│   ├── Home.py                         # Landing overview & KPI summary
-│   ├── pages/
-│   │   ├── 01_Executive_Overview.py    # Growth pulse, MRR, alerts & highlights
-│   │   ├── 02_Activation_Analysis.py   # Strict 8-step funnel, segments, TTA
-│   │   ├── 03_Engagement_Analytics.py  # DAU/WAU/MAU, stickiness, feature adoption
-│   │   ├── 04_Retention_Analysis.py    # Right-censored D1/D7/D30 & W0-W12 heatmap
-│   │   ├── 05_Subscription_Analytics.py# MRR waterfall, ARPU, tier & channel mix
-│   │   ├── 06_Experiment_Analysis.py   # SRM check, z-test, 95% CIs, power, slices
-│   │   ├── 07_Churn_Analytics.py       # Out-of-time ML eval, risk tiers, K-Means RFM
-│   │   └── 08_Business_Insights.py     # Findings, P1-P3 roadmap & guardrails
-│   ├── components/ui.py                # Theme styling, Plotly defaults, disclaimer
-│   └── utils/data_loader.py            # Cached Parquet loaders (processed -> deploy)
-├── data/
-│   ├── sample/                         # 200-row inspection CSVs
-│   ├── deploy/                         # Precomputed marts (<300 KB) for cloud deploy
-│   └── README.md
-├── notebooks/                          # 5 structured exploratory/ML notebooks
-├── reports/
-│   ├── PROJECT_AUDIT.md                # Reference repository audit & bug findings
-│   ├── DATA_DICTIONARY.md              # Raw & mart table schemas
-│   ├── DATA_QUALITY_REPORT.md          # 11/11 passing DQ checks & outlier stats
-│   ├── ANALYSIS_METHODOLOGY.md         # Metric, censoring, experiment & ML methods
-│   ├── BUSINESS_INSIGHTS_REPORT.md     # Executive findings & action plan
-│   └── PROJECT_VALIDATION_REPORT.md    # End-to-end QA & test validation
-├── scripts/
-│   └── prepare_deploy_data.py          # Copies processed marts to data/deploy/
-├── sql/
-│   ├── staging/                        # 4 cleaned DuckDB staging views
-│   ├── marts/                          # 8 materialized analytical mart tables
-│   └── {activation,engagement,retention,conversion,revenue,churn,experiments,customer_segmentation}/
-├── src/
-│   ├── data/                           # generator.py, quality.py, run_sql_models.py
-│   ├── analysis/                       # funnel.py, engagement.py, retention.py, revenue.py, insights.py
-│   ├── statistics/                     # experiments.py (SRM, z-test, Wilson CIs, power)
-│   ├── machine_learning/               # churn.py (time-aware), segmentation.py (K-Means)
-│   ├── utils/                          # config.py, formatting.py
-│   └── run_pipeline.py                 # Single-command full pipeline orchestrator
-├── tests/                              # 45 automated unit, SQL, ML & UI tests
-├── .streamlit/config.toml              # Light SaaS theme configuration
-├── requirements.txt
-├── pyproject.toml
-└── LICENSE
+├── app.py                  # Main Streamlit application entry point
+├── app/                    # Home landing page, 8 analytical pages, and shared UI helpers
+├── src/                    # Python modules for data generation, quality, analysis, stats, and ML
+├── sql/                    # DuckDB staging views, analytical marts, and business SQL queries
+├── data/                   # Precomputed deployment marts, sample CSVs, and data documentation
+├── notebooks/              # Five Jupyter notebooks walking through exploration to churn modeling
+├── reports/                # Audit, data dictionary, data quality, methodology, and validation reports
+├── scripts/                # Helper script to package lightweight marts for cloud deployment
+├── screenshots/            # Rendered dashboard preview images
+├── tests/                  # Automated unit, SQL, statistical, ML, and dashboard UI tests
+├── requirements.txt        # Python dependencies for local setup and Streamlit Cloud
+└── LICENSE                 # MIT License and original project attribution
 ```
 
 ---
 
-## 6. Key Business Findings & Recommendations
+## Key Findings (Synthetic Dataset)
 
-| Domain | Verified Metric / Finding |
-|---|---|
-| **Activation Funnel** | `61.0%` (`61,029`) create a workspace (median `27.8 hrs`); largest onboarding drop-off is **Invite Sent (`33.8%` step loss, `20,621` users)** followed by **First Project (`30.5%` loss)**. |
-| **Channel Economics** | **Referral** (`12.4%` strict / `14.6%` total paid conversion) and **Partner** (`11.5%` / `13.1%`) outperform **Paid Search** (`9.2%` / `9.8%`). |
-| **Monetization & MRR** | Trial signups convert at **>2.5x** free signups (`14.9%` vs `5.8%`). Active Paying Customers: `10,359`, Ending MRR: **\$826,561** (`$9.92M` ARR), ARPU: **\$79.79**. |
-| **Retention (Right-Censored)** | **D1: `43.1%`**, **D7: `25.4%`**, **D30: `17.4%`**. Weekly retention falls to `48.6%` in W1 and stabilizes near `13.9%` by W12. |
-| **Experimentation (`onboarding_v2`)** | **+3.97% absolute lift** (`+6.55%` relative; `60.63%` → `64.60%`, `p < 0.000001`, 95% CI `[+2.72%, +5.22%]`, `100%` power, SRM `p = 0.580`). |
-| **Churn ML & Segmentation** | Out-of-time Random Forest achieves **0.700 ROC-AUC** (`2.0x` PR-AUC lift over `0.105` baseline) using leakage-free 30-day windows; `2,317` paying accounts are currently `>=30d` inactive. |
-
-See [BUSINESS_INSIGHTS_REPORT.md](reports/BUSINESS_INSIGHTS_REPORT.md) for the full prioritized P1–P3 action plan.
+- **Biggest Onboarding Drop-Off:** `61.0%` of signups (`61,029`) create a workspace, but **33.8%** (`20,621` users) drop off at the **Team Invitation** step and **30.5%** drop off at **First Project**.
+- **Experiment Impact:** The `onboarding_v2` flow increased 7-day workspace activation by **+3.97 percentage points** (`60.63%` to `64.60%`, `p < 0.000001`), with a verified 50/50 split.
+- **Acquisition Channel Quality:** **Customer Referral** (`12.4%` strict paid conversion) and **Partner** (`11.5%`) outperform **Paid Search** (`9.2%`).
+- **Trial vs. Free Conversion:** Users starting on a **14-day trial** convert more than twice as often as free-plan users (`14.9%` vs `5.8%`).
+- **Retention Curve:** User retention moves from **43.1%** (1-Day) to **25.4%** (7-Day) and **17.4%** (30-Day), stabilizing near **13.9%** at Week 12.
+- **Revenue & Churn Risk:** Active Monthly Recurring Revenue reached **$826,561** across `10,359` paying accounts (`$79.79` average revenue per paying user), while `2,317` currently paying accounts have been inactive for 30+ days.
 
 ---
 
-## 7. Dashboard Screenshots
-
-| Executive Overview | Activation Funnel |
-|---|---|
-| ![Executive Overview](screenshots/01_executive_overview.png) | ![Activation Funnel](screenshots/02_activation_funnel.png) |
-
-| Retention Heatmap | Experiment Analysis |
-|---|---|
-| ![Retention Heatmap](screenshots/04_retention_heatmap.png) | ![Experiment Analysis](screenshots/06_experiment_analysis.png) |
-
----
-
-## 8. Installation & How to Run
+## Run Locally
 
 ```bash
-# 1. Clone and create virtual environment
-git clone https://github.com/<your-username>/ProductTrack.git
+git clone https://github.com/Sanjuu887/ProductTrack.git
 cd ProductTrack
+
 python -m venv .venv
-# Windows: .venv\Scripts\activate   |   macOS/Linux: source .venv/bin/activate
+```
 
-# 2. Install dependencies
+On Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+On macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies and launch the dashboard:
+
+```bash
 pip install -r requirements.txt
-
-# 3. (Optional) Regenerate all 1.46M raw events, run DQ checks, SQL marts & ML (~45s)
-python -m src.run_pipeline
-python -m scripts.prepare_deploy_data
-
-# 4. Launch the interactive 8-page dashboard
 streamlit run app.py
 ```
 
-The dashboard works immediately out of the box using the precomputed marts in `data/deploy/` (`297.5 KB`), or after running `python -m src.run_pipeline` to rebuild everything from scratch in `data/raw/` and `data/processed/`.
+*(Optional)* Regenerate the full 1.46M-event dataset, run all data quality checks, rebuild DuckDB SQL marts, and retrain ML models:
 
-### Running Tests
+```bash
+python -m src.run_pipeline
+python -m scripts.prepare_deploy_data
+```
+
+Run automated tests:
+
 ```bash
 pytest -v
 ```
 
 ---
 
-## 9. Deployment (Streamlit Community Cloud)
+## Limitations
 
-ProductTrack is configured for one-click deployment on **Streamlit Community Cloud**:
-1. Push this repository to GitHub (make sure `data/deploy/*.parquet` is included; `data/raw/` and `data/processed/` stay gitignored).
-2. In [share.streamlit.io](https://share.streamlit.io/), select your repository, branch `main`, and set **Main file path** to `app.py`.
-3. `requirements.txt` and `.streamlit/config.toml` are automatically detected. All paths are relative and cross-platform.
+- All data in ProductTrack is synthetically simulated (`SEED = 42`) and does not reflect real company performance.
+- Predictive churn modeling restricts training features strictly to the first 30 days after paid conversion to prevent future-data leakage, yielding a realistic early-signal `0.700` ROC-AUC rather than inflated scores.
 
 ---
 
-## 10. Limitations
+## License & Credits
 
-- **Synthetic Modeling:** Behavioral correlations, channel propensity differences, and experiment lifts are generated from deterministic statistical rules (`SEED = 42`) rather than observed production logs.
-- **Early-Signal Churn Horizon:** Restricting ML features strictly to the first 30 days post-paid-start eliminates future-event leakage and yields an honest `~0.700` ROC-AUC over days 31–120; mid-tenure behavioral shifts beyond day 30 are only captured during live active-account scoring.
-
----
-
-## 11. License & Attribution
-
-Released under the [MIT License](LICENSE).
-
-- **Original Reference Project:** Adapted from [supreetha9/saas-growth-analytics](https://github.com/supreetha9/saas-growth-analytics) (`Copyright (c) 2026 Supreetha Gurrala`, MIT License).
-- **Substantial ProductTrack Enhancements:** Vectorized 1.46M-event generator fixing historical MRR overwrite and experiment pre-assignment leakage; 11-check data quality framework; fixed DuckDB KPI denominators and $O(N \log N)$ MRR ledger; right-censored D1/D7/D30 and cohort retention; 11 documented domain SQL queries; SRM/power/CI statistical module; leakage-free out-of-time churn ML + K-Means segmentation; complete 8-page Streamlit dashboard; and 45 automated tests.
+ProductTrack includes substantial modifications and extensions to an MIT-licensed reference project (`saas-growth-analytics`, Copyright (c) 2026 Supreetha Gurrala). Original copyright and MIT license notices are preserved in the [LICENSE](LICENSE) file.
